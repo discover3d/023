@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dty2ax324tsmx"]
+
+[ext_resource type="Script" path="res://cards/AttackRound/AttackRound.gd" id="1_3etbp"]
+[ext_resource type="Texture2D" uid="uid://bdao3pfw51k1a" path="res://assets/cards/AttackRound.png" id="2_4imko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slv7b"]
+size = Vector2(500, 700)
+
+[node name="AttackRound" type="Node2D"]
+script = ExtResource("1_3etbp")
+modifier = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_4imko")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D"]
+shape = SubResource("RectangleShape2D_slv7b")
+
+[connection signal="input_event" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_input_event"]

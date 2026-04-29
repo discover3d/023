@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3bqnapwrx236"]
+
+[ext_resource type="Theme" uid="uid://barxyyhuj4tms" path="res://assets/mainTheme.tres" id="1_a2bv1"]
+[ext_resource type="Script" path="res://scenes/MainMenu/MainMenu.gd" id="2_51vhr"]
+[ext_resource type="Texture2D" uid="uid://cj04eob1lmhle" path="res://assets/spaceBackground.jpg" id="3_jckoq"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_a2bv1")
+script = ExtResource("2_51vhr")
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_jckoq")
+ignore_texture_size = true
+
+[node name="MainText" type="Label" parent="."]
+offset_left = 384.0
+offset_top = 53.0
+offset_right = 1620.0
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 30
+text = "Hexes and Spells"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 128.0
+offset_top = 546.0
+offset_right = 482.0
+offset_bottom = 1018.0
+alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+theme_override_font_sizes/font_size = 21
+text = "SinglePlayer"
+
+[node name="Multiplayer" type="Button" parent="VBoxContainer"]
+theme_override_font_sizes/font_size = 21
+text = "MultiPlayer"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer"]
+theme_override_font_sizes/font_size = 15
+text = "Options"
+
+[node name="Exit" type="Button" parent="VBoxContainer"]
+theme_override_font_sizes/font_size = 15
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/Multiplayer" to="." method="_on_multiplayer_pressed"]

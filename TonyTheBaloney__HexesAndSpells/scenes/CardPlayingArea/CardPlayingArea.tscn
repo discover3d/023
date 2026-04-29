@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3 uid="uid://w5u7lheedqlm"]
+
+[ext_resource type="Script" path="res://scenes/CardPlayingArea/CardPlayingArea.gd" id="1_56fl5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5lju"]
+transparency = 1
+albedo_color = Color(0.372549, 0.329412, 0.631373, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m2hkr"]
+material = SubResource("StandardMaterial3D_y5lju")
+size = Vector3(250, 350, 1)
+
+[sub_resource type="Gradient" id="Gradient_cq7dq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cwjjw"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ti2xx"]
+color_ramp = SubResource("Gradient_cq7dq")
+noise = SubResource("FastNoiseLite_cwjjw")
+
+[node name="CardPlaying" type="Node2D" groups=["zone"]]
+script = ExtResource("1_56fl5")
+renderMesh = SubResource("BoxMesh_m2hkr")
+renderTexture = SubResource("NoiseTexture2D_ti2xx")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dckk5ihpeth4u"]
+
+[ext_resource type="Script" path="res://scenes/TargetUI/SelectTarget.gd" id="1_67h7w"]
+
+[node name="SelectTarget" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_67h7w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.0705882, 0.388235, 0.427451, 0.443137)

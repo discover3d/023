@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://barxyyhuj4tms"]
+
+[ext_resource type="FontFile" uid="uid://bkms3ghai334s" path="res://assets/fonts/Squares.ttf" id="1_cbwqi"]
+
+[resource]
+default_font = ExtResource("1_cbwqi")
+default_font_size = 7

@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3h4huvird77m"]
+
+[ext_resource type="PackedScene" uid="uid://ce8pahnosn5rr" path="res://scripts/managers/game_pause.tscn" id="1_kf2fe"]
+[ext_resource type="PackedScene" uid="uid://cshmhfi1bmqqp" path="res://scripts/managers/game_over.tscn" id="2_xbd3t"]
+[ext_resource type="PackedScene" uid="uid://l40hahm7j6l" path="res://ui/nodes/gui_game_overlay.tscn" id="3_v7q48"]
+[ext_resource type="PackedScene" uid="uid://edy4wxcyhdgu" path="res://nodes/player/player.tscn" id="4_6f7to"]
+[ext_resource type="PackedScene" uid="uid://c6ybtfco3lbt2" path="res://nodes/enviroment/movable_level_borders.tscn" id="5_3kfkf"]
+[ext_resource type="PackedScene" uid="uid://cnwcq6akkp0hu" path="res://nodes/enemy/enemy.tscn" id="6_qfojl"]
+
+[sub_resource type="Curve2D" id="Curve2D_3jxmn"]
+_data = {
+"points": PackedVector2Array(280.859, 97.544, -280.859, -97.544, 640, 360, 129.498, 396.903, -129.498, -396.903, 982, -361, 55.4992, 427.175, -55.4992, -427.175, 409, -1306, -421.444, 103.138, 421.444, -103.138, 862, -2129, -450.827, 262.944, 450.827, -262.944, 1768, -2182, 174.153, 405.178, -174.153, -405.178, 2337, -3230, 446.844, -176.763, -446.844, 176.763, 1085, -3509, 401.948, 87.4532, -401.948, -87.4532, -161, -3033, 556.673, -28.5905, -556.673, 28.5905, -1127, -3441, 533.128, -31.9541, -533.128, 31.9541, -2348, -2922, 484.356, 16.8179, -484.356, -16.8179, -3437, -3152, 351.742, -11.6541, -351.742, 11.6541, -5014, -2658, 131.239, 298.69, -131.239, -298.69, -5909, -2956, -250.283, 150.713, 250.283, -150.713, -5756, -3649, -318.032, -72.6591, 318.032, 72.6591, -4961, -3785, -1.05946, -138.038, 1.05946, 138.038, -4546, -3375, 210.082, -43.7273, -210.082, 43.7273, -4844, -3045, 46.0774, 182.632, -46.0774, -182.632, -5398, -3229, 0, 0, 0, 0, -5225, -3372)
+}
+point_count = 19
+
+[node name="Shooter" type="Node2D"]
+
+[node name="GamePause" parent="." instance=ExtResource("1_kf2fe")]
+
+[node name="GameOver" parent="." instance=ExtResource("2_xbd3t")]
+
+[node name="IngameUI" parent="." instance=ExtResource("3_v7q48")]
+
+[node name="Player" parent="." instance=ExtResource("4_6f7to")]
+position = Vector2(943, 497)
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_3jxmn")
+
+[node name="MovableLevelBorders" parent="Path2D" instance=ExtResource("5_3kfkf")]
+unique_name_in_owner = true
+
+[node name="Enviroment" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Enviroment" instance=ExtResource("6_qfojl")]
+position = Vector2(822, -334)
+
+[node name="Enemy2" parent="Enviroment" instance=ExtResource("6_qfojl")]
+position = Vector2(1172, -431)
